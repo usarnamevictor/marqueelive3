@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+body {
+  background: transparent;
+  margin: 0;
+  overflow: hidden;
+}
+
+.marquee {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marquee 20s linear infinite;
+  font-size: 28px;
+  font-family: Arial, sans-serif;
+  color: #ffffff;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+</style>
+</head>
+<body>
+<div id="text" class="marquee"></div>
+
+<script>
+// Lista de 30 frases motivacionais com humor
+const frases = [
+  "Se a vida te der limões… peça sal e tequila 🍋🥃",
+  "O impossível só demora um pouco mais ⏳",
+  "Meta do dia: não surtar antes do café ☕",
+  "Levanta e brilha… ou pelo menos levanta 😴",
+  "Sucesso é ir de fracasso em fracasso sem perder o bom humor 😂",
+  "Não tenha medo de falhar… tenha medo de não tentar 💪",
+  "Se a porta fechar, entra pela janela 🪟",
+  "Você é mais forte que o Wi-Fi do vizinho 📶",
+  "Comece onde você está, use o que você tem, faça o que você pode 🔥",
+  "Errar é humano, culpar o outro é estratégico 😏",
+  "O sol nasce pra todos, mas a sombra é minha ☂️",
+  "Foco, força e fé… e um pouco de sorte 🍀",
+  "Seja como o café: forte, quente e indispensável ☕",
+  "A vida é curta, sorria enquanto tem dentes 😁",
+  "Você não é Google, mas tem tudo que eu procuro ❤️",
+  "Pare de esperar pelo momento perfeito, crie-o agora ⏱️",
+  "Seja tão incrível que até o Google queira te pesquisar 🔍",
+  "O medo é o que te segura, a coragem é o que te move 🦁",
+  "Quem cedo madruga… fica com sono o dia todo 😴",
+  "Seja você mesmo, todos os outros já existem 😉",
+  "Errou? Pelo menos não foi no PIX 💸",
+  "Coragem é ir com medo mesmo 🚀",
+  "Não desista, o próximo clique pode ser o viral 🔥",
+  "Hoje é o amanhã pelo qual você se preocupou ontem ⏳",
+  "Acredite em você, mesmo que ninguém mais acredite 🙌",
+  "Mais vale um passo pequeno do que nenhum movimento 🐢",
+  "A preguiça é inimiga do sucesso, mas amiga da criatividade 😎",
+  "Trabalhe duro em silêncio, deixe o sucesso fazer barulho 📢",
+  "Não importa a velocidade, o importante é continuar 🏃‍♂️",
+  "Seja o tipo de pessoa que seu cachorro acha que você é 🐶"
+];
+
+let index = 0;
+const textElement = document.getElementById("text");
+
+// Função para mostrar frases em loop
+function atualizarTexto() {
+  textElement.textContent = frases[index];
+  index = (index + 1) % frases.length;
+}
+
+// Troca a frase a cada 15 segundos (dá tempo pra ler)
+atualizarTexto();
+setInterval(atualizarTexto, 15000);
+</script>
+</body>
+</html>
